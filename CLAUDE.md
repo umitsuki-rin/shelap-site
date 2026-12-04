@@ -60,9 +60,9 @@ CMS の構成・デザインは、別案件「DIORAMA」の CMS と共通にす�
 | 用途 | 色（デザインカンプから実測。`@theme` 名） |
 |---|---|
 | ナビ文字 | 濃い青 `#086a9c`（`navy`） |
-| DISCOGRAPHY 見出し | 水色 `#7bebef`（`aqua`） |
+| DISCOGRAPHY 見出し、View More の丸ボタンの枠 | 水色 `#7bebef`（`aqua`） |
 | 送信ボタンの紙飛行機 | 水色 `#50dbe0`（`aqua-deep`） |
-| 見出し文字（NEWS / CONTACT / More View）、View More の縁取り文字と丸ボタンの枠 | グレー `#677373`（`ink`） |
+| 見出し文字（NEWS / CONTACT / More View）、View More の文字の縁取り | グレー `#677373`（`ink`） |
 | DISCOGRAPHY 見出しの影、日付、区切り線 | グレー `#8a8a8a`（`mute`） |
 | 本文 | ダークグレー `#3b3b3b`（`body`） |
 | プロフィールカード背景 | ブルーグレー `#688391`（`card`） |
@@ -135,7 +135,7 @@ CMS の構成・デザインは、別案件「DIORAMA」の CMS と共通にす�
 
 **レイアウト**
 
-- 左に見出し「NEWS」と、その下に「View More」と丸い `>>` ボタン（グレーの枠線。CONTACT の見出しと同じ `ink`）。
+- 左に見出し「NEWS」と、その下に「View More」と丸い `>>` ボタン。「View More」は淡い水色（`mist`）の文字にグレー（`ink`）の縁取り。ボタンは白地に水色（`aqua`）の枠線で、左にグレー（`ink`）の三日月形の影を付ける。
 - 右にお知らせの一覧（デザインでは3件）。各行に
   - 日付（`2026.08.08` 形式）
   - タイトル

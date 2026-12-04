@@ -68,9 +68,9 @@
   paint-order: stroke fill;
 }
 
-/* 「View More」：グレーの縁取り文字（CONTACT の見出しと同じ色） */
+/* 「View More」：淡い水色の文字にグレー（CONTACT の見出しと同じ ink）の縁取り */
 @utility text-outline-ink {
-  color: #fff;
+  color: var(--color-mist);
   -webkit-text-stroke: 1px var(--color-ink);
   paint-order: stroke fill;
 }
