@@ -23,8 +23,11 @@ header.fixed.top-0.inset-x-0.z-50.font-en data-controller="header menu" data-hea
     / スマホのハンバーガーボタン
     .flex.items-center.transition-colors.duration-300.rounded-bl-2xl class="md:hidden" data-header-target="panel"
       button.flex.items-center.justify-center.size-16.text-2xl.text-navy.cursor-pointer type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="メニューを開く" data-menu-target="button" data-action="menu#toggle"
-        i.fa-solid.fa-bars aria-hidden="true" data-menu-target="openIcon"
-        i.fa-solid.fa-xmark.hidden aria-hidden="true" data-menu-target="closeIcon"
+        / FontAwesome の display 指定が Tailwind の hidden（@layer 内）より優先されるため、表示の切り替えは外側の span で行う
+        span data-menu-target="openIcon"
+          i.fa-solid.fa-bars aria-hidden="true"
+        span.hidden data-menu-target="closeIcon"
+          i.fa-solid.fa-xmark aria-hidden="true"
 
   / スマホのメニュー
   nav#mobile-menu.hidden.mx-3.mt-2.rounded-2xl.backdrop-blur.shadow-lg class="md:hidden bg-white/95" data-menu-target="menu"
