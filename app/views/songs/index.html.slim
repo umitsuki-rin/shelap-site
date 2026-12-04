@@ -1,8 +1,8 @@
 - content_for :title, "DISCOGRAPHY"
-.pt-36.pb-16 class="px-[8cqw]"
+.pt-28.pb-16 class="px-4 md:pt-36 md:px-[8cqw]"
   = render "shared/section_title", title: "DISCOGRAPHY"
   - if @songs.any?
-    .grid.grid-cols-3 class="gap-[3.6cqw]"
+    .grid class="grid-cols-2 gap-4 md:grid-cols-3 md:gap-[3.6cqw]"
       - @songs.each do |song|
         = render "shared/song_card", song: song
   - else
