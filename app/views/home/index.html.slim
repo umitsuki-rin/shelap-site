@@ -2,4 +2,6 @@
 = render "home/discography", songs: @songs
 = render "home/profile", profile: @profile
 = render "home/news", news_list: @news_list
+- if @price_list.visible?
+  = render "home/price", price_list: @price_list
 = render "home/contact", contact: @contact

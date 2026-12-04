@@ -12,6 +12,9 @@ Rails.application.routes.draw do
     root "dashboard#show"
     resource :site_setting, only: %i[show edit update]
     resource :profile, only: %i[show edit update]
+    resource :price_list, only: %i[show edit update] do
+      post :preview
+    end
     resources :songs, except: :show
     resources :news, except: :show
     resources :contacts, only: %i[index show update destroy]

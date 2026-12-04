@@ -18,6 +18,33 @@ module ApplicationHelper
     simple_format(ERB::Util.html_escape(text.to_s), {}, sanitize: false)
   end
 
+  # マークダウンで出力してよいタグと属性（style は表の列揃え text-align 用。CSS は Rails の sanitizer が絞り込む）
+  MARKDOWN_TAGS = %w[p br strong em del h1 h2 h3 h4 h5 h6 ul ol li blockquote hr a table thead tbody tr th td code pre].freeze
+  MARKDOWN_ATTRIBUTES = %w[href style].freeze
+
+  # http(s) 以外のリンクは文字だけ残し、http(s) のリンクは外部サイトとして開く
+  MARKDOWN_LINK_SCRUBBER = Loofah::Scrubber.new do |node|
+    next unless node.name == "a"
+
+    if node["href"].to_s.match?(%r{\Ahttps?://}i)
+      node["target"] = "_blank"
+      node["rel"] = "noopener noreferrer"
+    else
+      node.replace(node.children)
+    end
+  end
+
+  # マークダウンを HTML に変換する（料金表で使用）。
+  # 1. 入力中の HTML はエスケープ（タグとして有効にしない） 2. 改行はそのまま反映 3. 画像は無効
+  # 4. 変換後の HTML を許可リストで sanitize し、リンクは http(s) のみ残す
+  def markdown_to_html(text)
+    return "".html_safe if text.blank?
+
+    html = markdown_renderer.render(text.to_s)
+    html = sanitize(html, tags: MARKDOWN_TAGS, attributes: MARKDOWN_ATTRIBUTES)
+    Loofah.html5_fragment(html).scrub!(MARKDOWN_LINK_SCRUBBER).to_s.html_safe
+  end
+
   def format_date(date)
     date&.strftime("%Y.%m.%d")
   end
@@ -43,4 +70,12 @@ module ApplicationHelper
       end
     safe_join([ icon, (tag.span(label, class: "sr-only") if label) ].compact)
   end
+
+  private
+    def markdown_renderer
+      @markdown_renderer ||= Redcarpet::Markdown.new(
+        Redcarpet::Render::HTML.new(escape_html: true, safe_links_only: true, no_images: true, hard_wrap: true),
+        tables: true, autolink: true, strikethrough: true, no_intra_emphasis: true, lax_spacing: true
+      )
+    end
 end

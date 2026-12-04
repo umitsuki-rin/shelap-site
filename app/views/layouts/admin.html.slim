@@ -26,6 +26,7 @@ html lang="ja"
                 [ "プロフィール", admin_profile_path, "fa-user", "admin/profiles" ],
                 [ "楽曲", admin_songs_path, "fa-music", "admin/songs" ],
                 [ "お知らせ", admin_news_index_path, "fa-newspaper", "admin/news" ],
+                [ "料金表", admin_price_list_path, "fa-yen-sign", "admin/price_lists" ],
                 [ "お問い合わせ", admin_contacts_path, "fa-envelope", "admin/contacts" ] \
               ].each do |label, path, icon, controller|
               - active = controller_path == controller

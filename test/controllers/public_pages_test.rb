@@ -52,4 +52,18 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     get privacy_path
     assert_response :success
   end
+
+  test "料金表は公開中のときだけトップに表示する" do
+    price_list = PriceList.instance
+    price_list.update!(body: "| プラン | 料金 |\n| --- | --- |\n| フル | 30,000円 |", status: :draft)
+
+    get root_path
+    assert_select "section#price", count: 0
+    assert_select "a[href='/#price']", count: 0
+
+    price_list.update!(status: :published)
+    get root_path
+    assert_select "section#price table td", text: "30,000円"
+    assert_select "a[href='/#price']", text: "PRICE"
+  end
 end

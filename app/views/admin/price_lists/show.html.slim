@@ -1,0 +1,14 @@
+- content_for :title, "料金表"
+.flex.items-center.justify-between.mb-6
+  .flex.items-center.gap-3
+    h1.text-2xl.font-bold.text-gray-800 料金表
+    = render "admin/shared/status_badge", record: @price_list
+  = link_to edit_admin_price_list_path, class: "px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700" do
+    i.fa-solid.fa-pen.mr-2 aria-hidden="true"
+    | 編集
+
+.bg-white.rounded-xl.shadow-sm.border.border-gray-200.p-6
+  - if @price_list.body.present?
+    .markdown.max-w-3xl = markdown_to_html(@price_list.body)
+  - else
+    p.text-gray-400 未登録（公開側には表示されません）

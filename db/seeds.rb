@@ -11,6 +11,7 @@ end
 
 # 単一レコード
 SiteSetting.instance
+PriceList.instance
 
 profile = Profile.instance
 unless profile.image.attached?
@@ -26,6 +27,28 @@ if Rails.env.development?
       x_url: "https://x.com/",
       youtube_url: "https://www.youtube.com/",
       niconico_url: "https://www.nicovideo.jp/"
+    )
+  end
+
+  price_list = PriceList.instance
+  if price_list.body.blank?
+    price_list.update!(
+      status: :published,
+      body: <<~MARKDOWN
+        ## 楽曲制作（サンプル）
+
+        | プラン | 内容 | 料金 |
+        | --- | --- | ---: |
+        | ショート | 1分程度 | 10,000円〜 |
+        | フル | 3〜4分 | 30,000円〜 |
+
+        ## 歌唱MIX（サンプル）
+
+        - 納期：約2週間
+        - 修正：2回まで無料
+
+        MIX の実績は [こちらの再生リスト](https://www.youtube.com/) からご覧いただけます。
+      MARKDOWN
     )
   end
 

@@ -11,6 +11,8 @@ header.fixed.top-0.inset-x-0.z-50.font-en data-controller="header" data-header-h
           li = link_to "DISCOGRAPHY", root_path(anchor: "discography"), class: "hover:text-aqua-deep transition-colors"
           li = link_to "PROFILE", root_path(anchor: "profile"), class: "hover:text-aqua-deep transition-colors"
           li = link_to "NEWS", root_path(anchor: "news"), class: "hover:text-aqua-deep transition-colors"
+          - if PriceList.first&.visible?
+            li = link_to "PRICE", root_path(anchor: "price"), class: "hover:text-aqua-deep transition-colors"
           li
             = link_to root_path(anchor: "contact"), class: "block hover:text-aqua-deep transition-colors md:text-[min(2.1vw,25px)]", aria: { label: "CONTACT" } do
               i.fa-solid.fa-paper-plane aria-hidden="true"

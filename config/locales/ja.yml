@@ -6,7 +6,11 @@ ja:
       contact: お問い合わせ
       profile: プロフィール
       site_setting: サイト設定
+      price_list: 料金表
     attributes:
+      price_list:
+        body: 本文
+        status: ステータス
       site_setting:
         top_image: トップ画像
       profile:
