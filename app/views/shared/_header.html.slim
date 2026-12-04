@@ -1,18 +1,37 @@
 / 左（ロゴ）と右（ナビ）の2枚の半透明パネル。間は透けてトップ画像が見える。
-/ 配置は画面幅いっぱいを基準に vw で指定し、高さや文字は 1200px 幅のときの大きさを上限にする（min()）
-header.fixed.top-0.inset-x-0.z-50.font-en data-controller="header" data-header-hero-value="#top" data-header-top-class="bg-white/70" data-header-scrolled-class="bg-white/90 backdrop-blur shadow-sm"
-  .flex.justify-between class="h-20 md:h-[min(6vw,72px)]"
-    .flex.items-center.justify-center.transition-colors.duration-300 class="w-[21.6vw] py-[min(0.8vw,10px)] rounded-br-[min(1.8vw,22px)]" data-header-target="panel"
+/ PC：配置は画面幅いっぱいを基準に vw で指定し、高さや文字は 1200px 幅のときの大きさを上限にする（min()）
+/ スマホ（md 未満）：右のパネルはハンバーガーボタンにし、押すとナビを縦に並べたメニューを開く
+- nav_items = [ [ "DISCOGRAPHY", "discography" ], [ "PROFILE", "profile" ], [ "NEWS", "news" ] ]
+- nav_items << [ "PRICE", "price" ] if PriceList.first&.visible?
+
+header.fixed.top-0.inset-x-0.z-50.font-en data-controller="header menu" data-header-hero-value="#top" data-header-top-class="bg-white/70" data-header-scrolled-class="bg-white/90 backdrop-blur shadow-sm" data-action="keydown.esc@window->menu#close"
+  .flex.justify-between class="h-16 md:h-[min(6vw,72px)]"
+    .flex.items-center.justify-center.transition-colors.duration-300 class="w-36 py-2 rounded-br-2xl md:w-[21.6vw] md:py-[min(0.8vw,10px)] md:rounded-br-[min(1.8vw,22px)]" data-header-target="panel"
       = link_to root_path, class: "block h-full" do
         = image_tag "logo.png", alt: "ShelaP", class: "h-full w-auto"
-    .flex.items-center.transition-colors.duration-300 class="w-[52.5vw] rounded-bl-[min(1.8vw,22px)]" data-header-target="panel"
+
+    / PC のナビ
+    .hidden.items-center.transition-colors.duration-300 class="md:flex w-[52.5vw] rounded-bl-[min(1.8vw,22px)]" data-header-target="panel"
       nav.w-full class="pl-[3.4vw] pr-[2.6vw]"
-        ul.flex.items-center.justify-between.text-navy.font-bold class="md:text-[min(1.6vw,19px)] tracking-[0.02em]"
-          li = link_to "DISCOGRAPHY", root_path(anchor: "discography"), class: "hover:text-aqua-deep transition-colors"
-          li = link_to "PROFILE", root_path(anchor: "profile"), class: "hover:text-aqua-deep transition-colors"
-          li = link_to "NEWS", root_path(anchor: "news"), class: "hover:text-aqua-deep transition-colors"
-          - if PriceList.first&.visible?
-            li = link_to "PRICE", root_path(anchor: "price"), class: "hover:text-aqua-deep transition-colors"
+        ul.flex.items-center.justify-between.text-navy.font-bold class="text-[min(1.6vw,19px)] tracking-[0.02em]"
+          - nav_items.each do |label, anchor|
+            li = link_to label, root_path(anchor: anchor), class: "hover:text-aqua-deep transition-colors"
           li
-            = link_to root_path(anchor: "contact"), class: "block hover:text-aqua-deep transition-colors md:text-[min(2.1vw,25px)]", aria: { label: "CONTACT" } do
+            = link_to root_path(anchor: "contact"), class: "block hover:text-aqua-deep transition-colors text-[min(2.1vw,25px)]", aria: { label: "CONTACT" } do
               i.fa-solid.fa-paper-plane aria-hidden="true"
+
+    / スマホのハンバーガーボタン
+    .flex.items-center.transition-colors.duration-300.rounded-bl-2xl class="md:hidden" data-header-target="panel"
+      button.flex.items-center.justify-center.size-16.text-2xl.text-navy.cursor-pointer type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="メニューを開く" data-menu-target="button" data-action="menu#toggle"
+        i.fa-solid.fa-bars aria-hidden="true" data-menu-target="openIcon"
+        i.fa-solid.fa-xmark.hidden aria-hidden="true" data-menu-target="closeIcon"
+
+  / スマホのメニュー
+  nav#mobile-menu.hidden.mx-3.mt-2.rounded-2xl.backdrop-blur.shadow-lg class="md:hidden bg-white/95" data-menu-target="menu"
+    ul.py-2.text-navy.font-bold class="tracking-[0.1em]"
+      - nav_items.each do |label, anchor|
+        li = link_to label, root_path(anchor: anchor), class: "block px-6 py-4 hover:bg-foam transition-colors", data: { action: "menu#close" }
+      li
+        = link_to root_path(anchor: "contact"), class: "flex items-center gap-3 px-6 py-4 hover:bg-foam transition-colors", data: { action: "menu#close" } do
+          span CONTACT
+          i.fa-solid.fa-paper-plane.text-aqua-deep aria-hidden="true"

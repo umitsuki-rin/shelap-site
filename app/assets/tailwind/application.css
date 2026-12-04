@@ -68,9 +68,9 @@
   paint-order: stroke fill;
 }
 
-/* 「View More」：水色の縁取り文字 */
-@utility text-outline-aqua {
-  color: #e6fbfc;
-  -webkit-text-stroke: 1px var(--color-aqua);
+/* 「View More」：グレーの縁取り文字（CONTACT の見出しと同じ色） */
+@utility text-outline-ink {
+  color: #fff;
+  -webkit-text-stroke: 1px var(--color-ink);
   paint-order: stroke fill;
 }

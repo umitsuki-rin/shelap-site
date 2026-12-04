@@ -1,5 +1,5 @@
 / 楽曲カード（ローカル変数 song）。寸法は 1920px 幅のデザインを基準に cqw で指定する
-.bg-white.overflow-hidden.border-2.border-gray-400.transition-shadow.hover:shadow-lg.font-ja class="rounded-[1.6cqw]"
+.bg-white.overflow-hidden.border-2.border-gray-400.transition-shadow.hover:shadow-lg.font-ja class="rounded-[3cqw]"
   = link_to song_path(song), class: "block" do
     .aspect-square.bg-mist
       - if song.jacket.attached?
@@ -7,7 +7,7 @@
       - else
         .size-full.flex.items-center.justify-center.text-aqua class="text-[4cqw]"
           i.fa-solid.fa-music aria-hidden="true"
-    h3.font-bold.text-body.truncate class="px-[0.8cqw] pt-[1cqw] text-[1.25cqw]" = song.title
+    h3.font-bold.text-body.truncate class="px-[1.6cqw] pt-[1cqw] text-[1.25cqw]" = song.title
   ul.flex.items-center.justify-around class="h-[7.5cqw] pt-[2cqw] text-[2.9cqw]"
     - song.streaming_links.each do |service|
       li
