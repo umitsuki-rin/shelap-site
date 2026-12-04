@@ -1,5 +1,5 @@
 / 楽曲カード（ローカル変数 song）。PC（md 以上）の寸法は 1920px 幅のデザインを基準に cqw で指定する
-.bg-white.overflow-hidden.border-2.border-gray-400.transition-shadow.hover:shadow-lg.font-ja class="rounded-3xl md:rounded-[3cqw]"
+.bg-white.overflow-hidden.border-2.border-gray-400.transition-shadow.hover:shadow-lg.font-ja class="rounded-[2rem] md:rounded-[3cqw]"
   = link_to song_path(song), class: "block" do
     .aspect-square.bg-mist
       - if song.jacket.attached?

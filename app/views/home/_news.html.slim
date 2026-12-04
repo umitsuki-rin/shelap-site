@@ -1,17 +1,18 @@
-/ 寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する
-section#news.flex class="scroll-mt-20 md:scroll-mt-[6cqw] pt-[6.8cqw] pl-[7.6cqw] pr-[3.8cqw]"
-  .shrink-0.font-en class="w-[22.9cqw] pt-[2cqw]"
-    h2.font-extrabold.text-ink.leading-none class="text-[3.9cqw] tracking-[0.2em] pl-[0.4cqw]" NEWS
-    = link_to news_index_path, class: "group inline-flex items-center mt-[4.5cqw] gap-[2.2cqw]" do
-      span.font-bold.text-outline-ink class="text-[2cqw] tracking-[0.02em]" View More
-      span.flex.items-center.justify-center.rounded-full.bg-white.text-ink.transition-colors.group-hover:bg-aqua class="size-[4.4cqw] border-[0.2cqw] border-aqua text-[1.6cqw] shadow-[-0.7cqw_0_0_0_var(--color-ink)]"
+/ PC（md 以上）：寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する。左に見出し、右に一覧
+/ スマホ：見出し → View More → 一覧 の順に縦に並べる
+section#news class="md:flex scroll-mt-20 md:scroll-mt-[6cqw] pt-16 px-4 md:pt-[6.8cqw] md:pl-[7.6cqw] md:pr-[3.8cqw]"
+  .shrink-0.font-en class="md:w-[22.9cqw] md:pt-[2cqw]"
+    h2.font-extrabold.text-ink.leading-none class="text-4xl md:text-[3.9cqw] tracking-[0.2em] md:pl-[0.4cqw]" NEWS
+    = link_to news_index_path, class: "group inline-flex items-center mt-6 gap-4 md:mt-[4.5cqw] md:gap-[2.2cqw]" do
+      span.font-bold.text-outline-ink class="text-2xl md:text-[2cqw] tracking-[0.02em]" View More
+      span.flex.items-center.justify-center.rounded-full.bg-white.text-ink.transition-colors.group-hover:bg-aqua class="size-12 border-2 text-lg shadow-[-8px_0_0_0_var(--color-ink)] md:size-[4.4cqw] md:border-[0.2cqw] md:text-[1.6cqw] md:shadow-[-0.7cqw_0_0_0_var(--color-ink)] border-aqua"
         i.fa-solid.fa-angles-right aria-hidden="true"
 
-  .flex-1
+  .flex-1 class="mt-8 md:mt-0"
     - if news_list.any?
       ul.border-t-2.border-mute
         - news_list.each do |news|
           li.border-b-2.border-mute
             = render "news/row", news: news
     - else
-      p.py-10.text-mute お知らせはまだありません。
+      p.py-10.text-mute class="text-base md:text-[1.25cqw]" お知らせはまだありません。
