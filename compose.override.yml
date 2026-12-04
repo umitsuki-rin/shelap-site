@@ -1,0 +1,24 @@
+services:
+  db:
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "${DB_PORT_DEV}:3306"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      - vendor_bundle:/app/vendor/bundle
+      - node_modules:/app/node_modules
+    environment:
+      DB_HOST: db
+      ADMIN_USER_ID: ${ADMIN_USER_ID}
+      ADMIN_USER_PASS: ${ADMIN_USER_PASS}
+    command: /bin/sh -c "while :; do sleep 10; done"
+
+volumes:
+  vendor_bundle:
+  node_modules:

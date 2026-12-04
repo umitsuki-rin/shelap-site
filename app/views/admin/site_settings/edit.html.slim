@@ -1,0 +1,11 @@
+- content_for :title, "サイト設定の編集"
+h1.text-2xl.font-bold.text-gray-800.mb-6 サイト設定の編集
+
+.bg-white.rounded-xl.shadow-sm.border.border-gray-200.p-6.max-w-3xl
+  = render "admin/shared/errors", record: @site_setting
+  = form_with model: @site_setting, url: admin_site_setting_path, class: "space-y-6" do |f|
+    = render "admin/shared/image_field", f: f, attribute: :top_image, label: "トップ画像"
+    p.text-xs.text-gray-400 横長の画像を推奨します（画面幅いっぱいに表示し、はみ出した部分はトリミングされます）。
+    .flex.items-center.gap-3.pt-2
+      = f.submit "保存する", class: "px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 cursor-pointer"
+      = link_to "キャンセル", admin_site_setting_path, class: "px-6 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200"

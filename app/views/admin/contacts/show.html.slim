@@ -1,0 +1,33 @@
+- content_for :title, "お問い合わせの詳細"
+.flex.items-center.justify-between.mb-6
+  h1.text-2xl.font-bold.text-gray-800 お問い合わせの詳細
+  = link_to admin_contacts_path, class: "px-6 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200" do
+    i.fa-solid.fa-arrow-left.mr-2 aria-hidden="true"
+    | 一覧へ戻る
+
+.bg-white.rounded-xl.shadow-sm.border.border-gray-200.p-6.max-w-3xl
+  dl.space-y-5
+    div
+      dt.text-xs.font-medium.text-gray-500.uppercase 状態
+      dd.mt-1 = render "admin/contacts/status_badge", contact: @contact
+    div
+      dt.text-xs.font-medium.text-gray-500.uppercase 受信日時
+      dd.mt-1 = l(@contact.created_at)
+    div
+      dt.text-xs.font-medium.text-gray-500.uppercase お名前
+      dd.mt-1 = @contact.name
+    div
+      dt.text-xs.font-medium.text-gray-500.uppercase メールアドレス
+      dd.mt-1 = mail_to @contact.email, class: "text-indigo-600 hover:underline"
+    div
+      dt.text-xs.font-medium.text-gray-500.uppercase お問い合わせ内容
+      dd.mt-1.leading-relaxed = text_with_line_breaks(@contact.body)
+
+  .flex.items-center.gap-3.mt-8.pt-6.border-t.border-gray-100
+    - if @contact.responded?
+      = button_to "未対応に戻す", admin_contact_path(@contact), method: :patch, class: "px-6 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 cursor-pointer"
+    - else
+      = button_to "対応済みにする", admin_contact_path(@contact), method: :patch, class: "px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 cursor-pointer"
+    = button_to admin_contact_path(@contact), method: :delete, class: "px-6 py-2.5 bg-white border border-red-200 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 cursor-pointer", form: { data: { turbo_confirm: "本当に削除しますか？" } } do
+      i.fa-solid.fa-trash.mr-2 aria-hidden="true"
+      | 削除

@@ -1,0 +1,21 @@
+- content_for :title, "プロフィールの編集"
+h1.text-2xl.font-bold.text-gray-800.mb-6 プロフィールの編集
+
+.bg-white.rounded-xl.shadow-sm.border.border-gray-200.p-6.max-w-3xl
+  = render "admin/shared/errors", record: @profile
+  = form_with model: @profile, url: admin_profile_path, class: "space-y-6" do |f|
+    = render "admin/shared/image_field", f: f, attribute: :image, label: "プロフィール画像"
+    div
+      = f.label :body, "プロフィール文", class: "block text-sm font-medium text-gray-700 mb-1"
+      = f.text_area :body, rows: 8, class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+    div
+      = f.label :achievements, "実績", class: "block text-sm font-medium text-gray-700 mb-1"
+      = f.text_area :achievements, rows: 6, class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+      span.text-xs.text-gray-400 1行に1件ずつ入力してください。
+    - Profile::SNS.each do |sns|
+      div
+        = f.label :"#{sns[:key]}_url", "#{sns[:label]} の URL", class: "block text-sm font-medium text-gray-700 mb-1"
+        = f.url_field :"#{sns[:key]}_url", placeholder: "https://", class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+    .flex.items-center.gap-3.pt-2
+      = f.submit "保存する", class: "px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 cursor-pointer"
+      = link_to "キャンセル", admin_profile_path, class: "px-6 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200"

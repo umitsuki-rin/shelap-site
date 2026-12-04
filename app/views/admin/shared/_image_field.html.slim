@@ -1,0 +1,7 @@
+/ 画像のファイル選択＋登録済みならプレビュー（ローカル変数 f, attribute, label）
+div
+  = f.label attribute, label, class: "block text-sm font-medium text-gray-700 mb-1"
+  = f.file_field attribute, accept: ImageValidator::CONTENT_TYPES.join(","), class: "block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+  - attachment = f.object.public_send(attribute)
+  - if attachment.attached? && attachment.blob.persisted?
+    = image_tag attachment.variant(resize_to_limit: [ 480, 480 ]), class: "mt-3 max-h-48 w-auto rounded-lg border border-gray-200"

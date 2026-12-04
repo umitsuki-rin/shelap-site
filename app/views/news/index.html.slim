@@ -1,0 +1,12 @@
+- content_for :title, "NEWS"
+.max-w-4xl.mx-auto.px-10.pt-36.pb-16
+  = render "shared/section_title", title: "NEWS"
+  - if @news_list.any?
+    ul.border-t.border-gray-300
+      - @news_list.each do |news|
+        li.border-b.border-gray-300
+          = render "news/row", news: news
+  - else
+    p.py-10.text-gray-400 お知らせはまだありません。
+  .mt-16.text-center
+    = link_to "TOP に戻る", root_path, class: "tracking-[0.15em] text-ink hover:text-aqua"

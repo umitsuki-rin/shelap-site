@@ -1,0 +1,20 @@
+.bg-white.rounded-xl.shadow-sm.border.border-gray-200.p-6.max-w-3xl
+  = render "admin/shared/errors", record: song
+  = form_with model: [ :admin, song ], class: "space-y-6" do |f|
+    div
+      = f.label :title, "タイトル *", class: "block text-sm font-medium text-gray-700 mb-1"
+      = f.text_field :title, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+    div
+      = f.label :released_on, "リリース日 *", class: "block text-sm font-medium text-gray-700 mb-1"
+      = f.date_field :released_on, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none max-w-xs"
+      span.text-xs.text-gray-400 リリース日が未来の場合、その日になるまで公開側には表示されません。
+    = render "admin/shared/image_field", f: f, attribute: :jacket, label: "ジャケット画像"
+    div
+      = f.label :description, "詳細", class: "block text-sm font-medium text-gray-700 mb-1"
+      = f.text_area :description, rows: 8, class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+      span.text-xs.text-gray-400 URL は自動でリンクになります
+    - Song::STREAMING_SERVICES.each do |service|
+      div
+        = f.label :"#{service[:key]}_url", "#{service[:label]} の URL", class: "block text-sm font-medium text-gray-700 mb-1"
+        = f.url_field :"#{service[:key]}_url", placeholder: "https://", class: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+    = render "admin/shared/publish_buttons", f: f, cancel_path: admin_songs_path

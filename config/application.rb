@@ -21,7 +21,11 @@ module ShelapSite
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    config.time_zone = "Tokyo"
+    config.i18n.default_locale = :ja
+
+    # エラー時に入力欄を div.field_with_errors で包まない（エラーはフォーム上部にまとめて表示する）
+    config.action_view.field_error_proc = ->(html_tag, _instance) { html_tag }
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

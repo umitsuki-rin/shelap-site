@@ -1,0 +1,8 @@
+section#top.relative.w-screen.overflow-hidden.bg-mist class="ml-[calc(50%-50vw)] aspect-[16/9]"
+  - if site_setting.top_image.attached?
+    = image_tag site_setting.top_image.variant(resize_to_limit: [ 2400, 2400 ]), alt: "しぇらぴぃ", class: "size-full object-cover"
+  - elsif SiteSetting.default_top_image_available?
+    = image_tag SiteSetting::DEFAULT_TOP_IMAGE, alt: "しぇらぴぃ", class: "size-full object-cover"
+  - else
+    .size-full.flex.items-center.justify-center.bg-gradient-to-br.from-mist.via-white.to-aqua/40
+      = image_tag "logo.png", alt: "ShelaP", class: "w-1/3 opacity-80"

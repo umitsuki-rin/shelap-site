@@ -1,0 +1,17 @@
+/ 寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する
+section#news.flex class="scroll-mt-[6cqw] pt-[6.8cqw] pl-[7.6cqw] pr-[3.8cqw]"
+  .shrink-0.font-en class="w-[22.9cqw] pt-[2cqw]"
+    h2.font-extrabold.text-ink.leading-none class="text-[3.9cqw] tracking-[0.2em] pl-[0.4cqw]" NEWS
+    = link_to news_index_path, class: "group inline-flex items-center mt-[4.5cqw] gap-[2.2cqw]" do
+      span.font-bold.text-outline-aqua class="text-[2cqw] tracking-[0.02em]" View More
+      span.flex.items-center.justify-center.rounded-full.bg-white.text-ink.transition-colors.group-hover:bg-aqua class="size-[4.4cqw] border-[0.2cqw] border-aqua text-[1.6cqw] shadow-[-0.7cqw_0_0_0_var(--color-ink)]"
+        i.fa-solid.fa-angles-right aria-hidden="true"
+
+  .flex-1
+    - if news_list.any?
+      ul.border-t-2.border-mute
+        - news_list.each do |news|
+          li.border-b-2.border-mute
+            = render "news/row", news: news
+    - else
+      p.py-10.text-mute お知らせはまだありません。

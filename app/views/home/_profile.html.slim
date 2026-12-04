@@ -1,0 +1,29 @@
+/ 寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する（スマホは縦積み）
+section#profile class="scroll-mt-20 md:scroll-mt-[6cqw] pt-24 md:pt-[9.6cqw]"
+  .relative.bg-mist class="pt-8 pb-10 px-6 rounded-tl-[6rem] md:ml-[6.8cqw] md:mr-[calc(50%-50vw)] md:pt-[1.8cqw] md:pb-[1.8cqw] md:pl-[0.8cqw] md:pr-[calc(6.4cqw+50vw-50%)] md:rounded-tl-[40cqw_31cqw]"
+    .flex.flex-col.items-start class="gap-8 md:flex-row md:gap-[4.2cqw]"
+      / 画像は枠（35.7cqw）より少し大きく表示し、左右にはみ出させる
+      .shrink-0.w-full class="-mt-16 md:-mt-[3cqw] md:w-[35.7cqw]"
+        - image_class = "w-full h-auto md:w-[39cqw] md:max-w-none md:-ml-[1.65cqw]"
+        - if profile.image.attached?
+          = image_tag profile.image.variant(resize_to_limit: [ 1200, 1400 ]), alt: "しぇらぴぃ", class: image_class
+        - else
+          = image_tag Profile::DEFAULT_IMAGE, alt: "しぇらぴぃ", class: image_class
+
+      .w-full.bg-card.text-white.flex.flex-col class="rounded-[2.5rem] px-8 py-10 md:flex-1 md:min-h-[41.9cqw] md:rounded-[3.9cqw] md:pl-[3cqw] md:pr-[3.4cqw] md:pt-[3.2cqw] md:pb-[4.5cqw]"
+        h2.font-name.font-bold class="text-4xl md:text-[3.3cqw] tracking-[0.14em] md:pl-[1.1cqw]" しぇらぴぃ
+        - if profile.body.present?
+          .space-y-4 class="mt-8 text-base leading-[1.85] md:mt-[4.3cqw] md:text-[1.25cqw] tracking-[0.04em]"
+            = text_with_line_breaks(profile.body)
+        - if profile.achievement_list.any?
+          .flex class="mt-8 text-base leading-[1.85] md:mt-[3.4cqw] md:text-[1.25cqw] tracking-[0.04em]"
+            p.shrink-0 class="w-20 md:w-[6.5cqw]" 実績
+            ul
+              - profile.achievement_list.each do |achievement|
+                li = achievement
+        - if profile.sns_links.any?
+          ul.mt-auto.flex.justify-end.items-center class="pt-10 gap-8 text-5xl md:gap-[2.6cqw] md:text-[4.1cqw]"
+            - profile.sns_links.each do |sns|
+              li
+                = link_to sns[:url], target: "_blank", rel: "noopener noreferrer", class: "flex hover:opacity-80 transition-opacity", title: sns[:label] do
+                  = brand_icon(sns[:key], label: sns[:label])

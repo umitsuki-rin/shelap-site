@@ -1,0 +1,14 @@
+- content_for :title, @news.title
+article.max-w-3xl.mx-auto.px-10.pt-36.pb-16
+  p.font-en.text-sm.font-bold.text-aqua-deep class="tracking-[0.2em]" NEWS
+  time.block.mt-6.text-gray-500 class="tracking-[0.1em]" datetime=@news.published_on.iso8601 = format_date(@news.published_on)
+  h1.mt-2.text-3xl.font-bold.leading-snug.pb-6.border-b.border-gray-300 = @news.title
+  - if @news.image.attached?
+    = image_tag @news.image.variant(resize_to_limit: [ 1600, 1600 ]), alt: @news.title, class: "mt-8 w-full h-auto rounded-xl"
+  - if @news.body.present?
+    .mt-8.leading-loose.space-y-4 class="text-[15px]"
+      = text_with_links(@news.body)
+  .mt-16.text-center
+    = link_to news_index_path, class: "inline-flex items-center gap-3 tracking-[0.15em] text-ink hover:text-aqua" do
+      i.fa-solid.fa-angles-left.text-aqua aria-hidden="true"
+      span お知らせ一覧へ

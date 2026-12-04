@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+@theme {
+  /* フォント（公開側） */
+  --font-en: "Jost", "Noto Sans JP", sans-serif;
+  --font-ja: "Noto Sans JP", sans-serif;
+  --font-name: "Tsukimi Rounded", "Noto Sans JP", sans-serif;
+
+  /* 色（公開側。デザインカンプから実測） */
+  --color-navy: #086a9c;
+  --color-aqua: #7bebef;
+  --color-aqua-deep: #50dbe0;
+  --color-ink: #677373;
+  --color-mute: #8a8a8a;
+  --color-body: #3b3b3b;
+  --color-card: #688391;
+  --color-mist: #cdf8f9;
+  --color-foam: #ebfcfe;
+  --color-link: #527fb7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 白抜き＋グレーの縁取り文字（DISCOGRAPHY 見出しの中間レイヤー） */
+@utility text-outline-mute {
+  color: #fff;
+  -webkit-text-stroke: 2px var(--color-mute);
+  paint-order: stroke fill;
+}
+
+/* 「View More」：水色の縁取り文字 */
+@utility text-outline-aqua {
+  color: #e6fbfc;
+  -webkit-text-stroke: 1px var(--color-aqua);
+  paint-order: stroke fill;
+}

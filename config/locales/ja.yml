@@ -1,0 +1,52 @@
+ja:
+  activerecord:
+    models:
+      song: 楽曲
+      news: お知らせ
+      contact: お問い合わせ
+      profile: プロフィール
+      site_setting: サイト設定
+    attributes:
+      site_setting:
+        top_image: トップ画像
+      profile:
+        image: プロフィール画像
+        body: プロフィール文
+        achievements: 実績
+        x_url: X の URL
+        youtube_url: YouTube の URL
+        niconico_url: ニコニコの URL
+      song:
+        title: タイトル
+        released_on: リリース日
+        jacket: ジャケット画像
+        description: 詳細
+        niconico_url: ニコニコの URL
+        youtube_url: YouTube の URL
+        spotify_url: Spotify の URL
+        status: ステータス
+      news:
+        title: タイトル
+        body: 本文
+        image: 画像
+        published_on: 公開日
+        status: ステータス
+      contact:
+        name: お名前
+        email: メールアドレス
+        body: お問い合わせ内容
+        responded: 対応状況
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: を入力してください
+      invalid: が正しくありません
+      inclusion: は一覧にありません
+      too_long: は%{count}文字以内で入力してください
+      taken: はすでに存在します
+  date:
+    formats:
+      default: "%Y.%m.%d"
+  time:
+    formats:
+      default: "%Y.%m.%d %H:%M"

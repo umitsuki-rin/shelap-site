@@ -1,0 +1,49 @@
+doctype html
+html lang="ja"
+  head
+    title = content_for?(:title) ? "#{yield(:title)} | ShelaP CMS" : "ShelaP CMS"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="robots" content="noindex, nofollow"
+    = csrf_meta_tags
+    = csp_meta_tag
+    link rel="icon" href="/icon.png" type="image/png"
+    link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body.bg-gray-50.text-gray-800.text-sm
+    .flex.min-h-screen
+      aside.w-60.shrink-0.bg-white.border-r.border-gray-200.flex.flex-col
+        .px-6.py-5.border-b.border-gray-200
+          = link_to admin_root_path, class: "text-lg font-bold text-gray-800" do
+            | ShelaP
+            span.ml-2.text-xs.font-medium.text-gray-400 CMS
+        nav.flex-1.px-3.py-4
+          ul.space-y-1
+            - [ \
+                [ "ダッシュボード", admin_root_path, "fa-gauge", "admin/dashboard" ],
+                [ "サイト設定", admin_site_setting_path, "fa-image", "admin/site_settings" ],
+                [ "プロフィール", admin_profile_path, "fa-user", "admin/profiles" ],
+                [ "楽曲", admin_songs_path, "fa-music", "admin/songs" ],
+                [ "お知らせ", admin_news_index_path, "fa-newspaper", "admin/news" ],
+                [ "お問い合わせ", admin_contacts_path, "fa-envelope", "admin/contacts" ] \
+              ].each do |label, path, icon, controller|
+              - active = controller_path == controller
+              li
+                = link_to path, class: ["flex items-center gap-3 px-3 py-2 rounded-lg font-medium", active ? "bg-indigo-50 text-indigo-700" : "text-gray-600 hover:bg-gray-50 hover:text-gray-800"] do
+                  i.fa-solid.w-4.text-center class=icon aria-hidden="true"
+                  span = label
+        .px-3.py-4.border-t.border-gray-200.space-y-1
+          = link_to root_path, target: "_blank", rel: "noopener", class: "flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50" do
+            i.fa-solid.fa-arrow-up-right-from-square.w-4.text-center aria-hidden="true"
+            span サイトを表示
+          = button_to session_path, method: :delete, class: "w-full flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 cursor-pointer" do
+            i.fa-solid.fa-right-from-bracket.w-4.text-center aria-hidden="true"
+            span ログアウト
+
+      main.flex-1.min-w-0.p-8
+        - if notice.present?
+          .mb-6.bg-green-50.border.border-green-200.text-green-700.rounded-lg.px-4.py-3 = notice
+        - if alert.present?
+          .mb-6.bg-red-50.border.border-red-200.text-red-700.rounded-lg.px-4.py-3 = alert
+        = yield

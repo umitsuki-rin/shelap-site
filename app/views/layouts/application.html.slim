@@ -1,0 +1,24 @@
+doctype html
+html lang="ja"
+  head
+    title = content_for?(:title) ? "#{yield(:title)} | しぇらぴぃ ShelaP" : "しぇらぴぃ ShelaP Official Site"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="description" content="ボカロP「しぇらぴぃ（ShelaP）」の公式サイト"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    link rel="icon" href="/icon.png" type="image/png"
+    link rel="icon" href="/icon.svg" type="image/svg+xml"
+    link rel="apple-touch-icon" href="/icon.png"
+    link rel="preconnect" href="https://fonts.googleapis.com"
+    link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""
+    link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Tsukimi+Rounded:wght@500;700&display=swap"
+    link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body.font-ja.text-body.bg-white.antialiased.overflow-x-clip
+    = render "shared/header"
+    main.mx-auto class="@container max-w-[1200px]"
+      = yield
+    = render "shared/footer"

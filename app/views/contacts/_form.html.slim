@@ -1,0 +1,30 @@
+/ お問い合わせフォーム。寸法は 1920px 幅のデザインを基準に cqw で指定する
+- label_class = "whitespace-nowrap text-center text-[#717171] tracking-[0.1em] text-[1.25cqw]"
+- line_class = "w-full bg-transparent border-0 border-b-2 border-ink px-[0.3cqw] py-[0.4cqw] text-[1.25cqw] focus:outline-none focus:border-aqua-deep"
+
+= turbo_frame_tag "contact_form" do
+  = form_with model: contact, url: contacts_path do |f|
+    div class="ml-[4.3cqw] w-[47.4cqw]"
+      - if contact.errors.any?
+        .bg-red-50.border.border-red-200.rounded-lg.text-red-700 class="mb-[2cqw] p-[1cqw] text-[1cqw]"
+          ul.list-disc.space-y-1 class="pl-[1.2cqw]"
+            - contact.errors.full_messages.each do |message|
+              li = message
+
+      .grid.items-end class="grid-cols-[11.5cqw_1fr] gap-x-[2.9cqw] gap-y-[4.2cqw]"
+        = f.label :name, "お名前", class: "#{label_class} pb-[0.8cqw]"
+        = f.text_field :name, required: true, autocomplete: "name", class: line_class
+        = f.label :email, "メールアドレス", class: "#{label_class} pb-[0.8cqw]"
+        = f.email_field :email, required: true, autocomplete: "email", class: line_class
+        = f.label :body, "お問い合わせ内容", class: "#{label_class} self-start pt-[0.4cqw]"
+        = f.text_area :body, required: true, class: "w-full h-[17cqw] bg-transparent border-2 border-ink px-[0.6cqw] py-[0.4cqw] text-[1.1cqw] focus:outline-none focus:border-aqua-deep resize-none self-start -mt-[1.8cqw]"
+
+      .text-center class="mt-[2.5cqw]"
+        = f.button type: "submit", class: "inline-flex items-center justify-center bg-[#e9f9fb] border-2 border-ink rounded-full text-ink hover:bg-white transition-colors cursor-pointer disabled:opacity-60 w-[21.4cqw] h-[6.4cqw] gap-[2.3cqw] text-[1.9cqw] tracking-[0.1em]", data: { turbo_submits_with: "送信中…" } do
+          | 送信
+          i.fa-solid.fa-paper-plane.text-aqua-deep class="text-[3cqw]" aria-hidden="true"
+
+    p.text-center.font-bold class="text-[#333] mt-[1.6cqw] text-[1.25cqw] tracking-[0.06em]"
+      | 個人情報の取扱いについては、
+      = link_to "プライバシーポリシー", privacy_path, class: "text-link underline hover:opacity-70", data: { turbo_frame: "_top" }
+      | をご確認ください。

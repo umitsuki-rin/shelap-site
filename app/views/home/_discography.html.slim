@@ -1,0 +1,22 @@
+/ 寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する
+- step_classes = [ "mt-0", "mt-[5cqw]", "mt-[10.4cqw]" ]
+
+section#discography.relative.font-en class="scroll-mt-[6cqw] pt-[1.5cqw] pb-[2cqw] pl-[21.6cqw] pr-[6.4cqw] min-h-[46cqw]"
+  / 縦書きの見出し（下から上へ）。左から水色・白抜きの縁取り・グレーの3枚を少しずつずらし、左のものほど上に重ねる
+  .absolute.top-0.select-none.font-bold.leading-none class="left-[1.8cqw] h-[43cqw] w-[9cqw] text-[5.6cqw]" aria-hidden="true"
+    - [ [ "text-aqua", "left-0 z-20" ], [ "text-outline-mute", "left-[2.6cqw] z-10" ], [ "text-mute", "left-[5cqw] z-0" ] ].each do |color, position|
+      span.absolute.bottom-0.rotate-180 class="#{color} #{position} [writing-mode:vertical-rl]" DISCOGRAPHY
+  h2.sr-only DISCOGRAPHY
+
+  .flex.justify-end.relative class="-mb-[1.2cqw] pr-[2.5cqw]"
+    = link_to songs_path, class: "inline-flex items-center gap-[2.4cqw] text-ink font-bold hover:text-aqua-deep transition-colors text-[2.4cqw] tracking-[0.2em] leading-none" do
+      span More View
+      i.fa-solid.fa-angles-right aria-hidden="true"
+
+  - if songs.any?
+    .grid.grid-cols-3 class="gap-[3.6cqw] -mt-[1.6cqw]"
+      - songs.each_with_index do |song, index|
+        div class=step_classes[index]
+          = render "shared/song_card", song: song
+  - else
+    p.py-24.text-center.text-mute.font-ja 楽曲は準備中です。

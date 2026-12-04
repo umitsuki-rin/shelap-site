@@ -1,0 +1,11 @@
+- content_for :title, "DISCOGRAPHY"
+.pt-36.pb-16 class="px-[8cqw]"
+  = render "shared/section_title", title: "DISCOGRAPHY"
+  - if @songs.any?
+    .grid.grid-cols-3 class="gap-[3.6cqw]"
+      - @songs.each do |song|
+        = render "shared/song_card", song: song
+  - else
+    p.py-24.text-center.text-gray-400 楽曲は準備中です。
+  .mt-16.text-center
+    = link_to "TOP に戻る", root_path, class: "tracking-[0.15em] text-ink hover:text-aqua"

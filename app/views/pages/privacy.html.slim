@@ -1,0 +1,21 @@
+- content_for :title, "プライバシーポリシー"
+- sections = [ \
+    [ "取得する情報", "当サイトでは、お問い合わせフォームのご利用時に、お名前、メールアドレス、お問い合わせ内容を取得します。" ],
+    [ "利用目的", "取得した情報は、お問い合わせへの返信・対応のためにのみ利用します。" ],
+    [ "第三者への提供", "取得した情報は、法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。" ],
+    [ "安全管理", "取得した情報は適切に管理し、漏えい・紛失などの防止に努めます。また、不要になった情報は速やかに削除します。" ],
+    [ "開示・訂正・削除の請求", "ご本人から個人情報の開示・訂正・削除のご請求があった場合は、本人確認のうえ対応します。ご請求はお問い合わせフォームから受け付けます。" ],
+    [ "ポリシーの変更", "本ポリシーの内容は、必要に応じて変更することがあります。変更した場合は、このページで告知します。" ] \
+  ]
+
+article.max-w-3xl.mx-auto.px-10.pt-36.pb-16
+  h1.text-3xl.font-bold.text-ink class="tracking-[0.1em]" プライバシーポリシー
+  p.mt-6.leading-loose class="text-[15px]" しぇらぴぃ（ShelaP）公式サイト（以下「当サイト」）は、ご利用者の個人情報を次のとおり取り扱います。
+  ol.mt-10.space-y-8
+    - sections.each.with_index(1) do |(heading, body), number|
+      li
+        h2.text-lg.font-bold = "#{number}. #{heading}"
+        p.mt-2.leading-loose class="text-[15px]" = body
+  p.mt-12.text-right.text-sm.text-gray-500 制定日：2026年10月16日
+  .mt-16.text-center
+    = link_to "TOP に戻る", root_path, class: "tracking-[0.15em] text-ink hover:text-aqua"

@@ -1,0 +1,16 @@
+- content_for :title, "ダッシュボード"
+h1.text-2xl.font-bold.text-gray-800.mb-6 ダッシュボード
+
+.grid.grid-cols-4.gap-6
+  - [ \
+      [ "公開中の楽曲", @published_songs_count, "fa-music", admin_songs_path, "text-indigo-600 bg-indigo-50" ],
+      [ "公開中のお知らせ", @published_news_count, "fa-newspaper", admin_news_index_path, "text-indigo-600 bg-indigo-50" ],
+      [ "下書き合計", @drafts_count, "fa-file-pen", admin_songs_path, "text-gray-600 bg-gray-100" ],
+      [ "未対応のお問い合わせ", @unresponded_contacts_count, "fa-envelope", admin_contacts_path, "text-amber-700 bg-amber-100" ] \
+    ].each do |label, count, icon, path, icon_class|
+    = link_to path, class: "bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex items-center gap-4 hover:border-indigo-300 transition-colors" do
+      span.size-12.rounded-lg.flex.items-center.justify-center.text-lg class=icon_class
+        i.fa-solid class=icon aria-hidden="true"
+      div
+        p.text-xs.font-medium.text-gray-500 = label
+        p.mt-1.text-3xl.font-bold.text-gray-800 = count

@@ -1,0 +1,5 @@
+/ 「下書き保存」と「公開する」の2つの送信ボタン（ローカル変数 f, cancel_path）
+.flex.items-center.gap-3.pt-2
+  = f.button "公開する", name: "#{f.object_name}[status]", value: "published", class: "px-6 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 cursor-pointer"
+  = f.button "下書き保存", name: "#{f.object_name}[status]", value: "draft", class: "px-6 py-2.5 bg-white border border-indigo-300 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-50 cursor-pointer"
+  = link_to "キャンセル", cancel_path, class: "px-6 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200"

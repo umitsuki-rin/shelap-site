@@ -1,0 +1,29 @@
+- content_for :title, @song.title
+article.max-w-5xl.mx-auto.px-10.pt-36.pb-16
+  p.font-en.text-sm.font-bold.text-aqua-deep class="tracking-[0.2em]" DISCOGRAPHY
+  .mt-6.flex.gap-12.items-start
+    .shrink-0.rounded-2xl.overflow-hidden.border.border-gray-200.bg-mist.aspect-square class="w-[42%]"
+      - if @song.jacket.attached?
+        = image_tag @song.jacket.variant(resize_to_limit: [ 1200, 1200 ]), alt: @song.title, class: "size-full object-cover"
+      - else
+        .size-full.flex.items-center.justify-center.text-aqua.text-7xl
+          i.fa-solid.fa-music aria-hidden="true"
+    .flex-1
+      h1.text-3xl.font-bold.leading-snug = @song.title
+      p.font-en.mt-3.text-gray-500 class="tracking-[0.1em]"
+        | Release:
+        time.ml-2 datetime=@song.released_on.iso8601 = format_date(@song.released_on)
+      - if @song.streaming_links.any?
+        ul.mt-6.flex.flex-wrap.gap-3
+          - @song.streaming_links.each do |service|
+            li
+              = link_to service[:url], target: "_blank", rel: "noopener noreferrer", class: "inline-flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2 text-sm hover:border-aqua hover:text-aqua transition-colors" do
+                = brand_icon(service[:key])
+                span aria-hidden="true" = service[:label]
+      - if @song.description.present?
+        .mt-8.leading-loose.space-y-4 class="text-[15px]"
+          = text_with_links(@song.description)
+  .mt-16.text-center
+    = link_to songs_path, class: "inline-flex items-center gap-3 tracking-[0.15em] text-ink hover:text-aqua" do
+      i.fa-solid.fa-angles-left.text-aqua aria-hidden="true"
+      span 楽曲一覧へ

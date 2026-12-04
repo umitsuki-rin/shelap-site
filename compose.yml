@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:${MYSQL_VERSION}
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      TZ: Asia/Tokyo
+
+  web:
+    build:
+      context: .
+      args:
+        RUBY_VERSION: ${RUBY_VERSION}
+    depends_on:
+      - db
+    environment:
+      TZ: Asia/Tokyo
+    ports:
+      - "3001:3000"
+    tty: true
+
+volumes:
+  db_data:
