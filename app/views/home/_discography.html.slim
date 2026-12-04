@@ -1,29 +1,35 @@
-/ PC（md 以上）：寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する。カードは横3枚の階段状
-/ スマホ：見出しは横書き。カードは縦に1枚ずつ、左・右・左…と互い違いにずらして並べる
+/ PC（md 以上）：寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する。カードは横3枚の階段状、More View は右上
+/ スマホ：見出しは横書きで中央寄せ。カードは縦に1枚ずつ、左・右・左…と互い違いにずらして並べ、More View はカードの下の右端
 - step_classes = [ "md:mt-0", "md:mt-[5cqw]", "md:mt-[10.4cqw]" ]
 / 見出しの3枚（水色・白抜きの縁取り・グレー）。先頭ほど上に重ねる。PC は左へ、スマホは下へ少しずつずらす
-- heading_layers = [ [ "text-aqua", "left-0 z-20", "top-0 z-20" ], [ "text-outline-mute", "left-[2.6cqw] z-10", "top-[0.46em] z-10" ], [ "text-mute", "left-[5cqw] z-0", "top-[0.89em] z-0" ] ]
+/ スマホは先頭の1枚だけ通常の配置にして見出しの幅を決め、残りの2枚をその上に重ねる（中央寄せのため）
+- heading_layers = [ [ "text-aqua", "left-0 z-20", "relative z-20" ], [ "text-outline-mute", "left-[2.6cqw] z-10", "absolute left-0 top-[0.46em] z-10" ], [ "text-mute", "left-[5cqw] z-0", "absolute left-0 top-[0.89em] z-0" ] ]
+- more_view = capture do
+  = link_to songs_path, class: "inline-flex items-center gap-3 md:gap-[2.4cqw] text-ink font-bold hover:text-aqua-deep transition-colors text-base md:text-[2.4cqw] tracking-[0.2em] leading-none" do
+    span More View
+    i.fa-solid.fa-angles-right aria-hidden="true"
 
 section#discography.relative.font-en class="scroll-mt-20 md:scroll-mt-[6cqw] pt-10 pb-8 px-4 md:pt-[1.5cqw] md:pb-[2cqw] md:pl-[21.6cqw] md:pr-[6.4cqw] md:min-h-[46cqw]"
   / PC：縦書きの見出し（下から上へ）
   .absolute.top-0.select-none.font-bold.leading-none.hidden class="md:block left-[1.8cqw] h-[43cqw] w-[9cqw] text-[5.6cqw]" aria-hidden="true"
     - heading_layers.each do |color, position, _|
       span.absolute.bottom-0.rotate-180 class="#{color} #{position} [writing-mode:vertical-rl]" DISCOGRAPHY
-  / スマホ：横書きの見出し
-  .relative.select-none.font-bold.leading-none class="md:hidden h-[1.89em] text-[2.5rem]" aria-hidden="true"
+  / スマホ：横書きの見出し（中央寄せ）
+  .relative.mx-auto.w-fit.select-none.font-bold.leading-none class="md:hidden pb-[0.89em] text-[2.5rem]" aria-hidden="true"
     - heading_layers.each do |color, _, position|
-      span.absolute.left-0.whitespace-nowrap class="#{color} #{position}" DISCOGRAPHY
+      span.block.whitespace-nowrap class="#{color} #{position}" DISCOGRAPHY
   h2.sr-only DISCOGRAPHY
 
-  .flex.justify-end.relative class="mt-4 mb-6 md:mt-0 md:-mb-[1.2cqw] md:pr-[2.5cqw]"
-    = link_to songs_path, class: "inline-flex items-center gap-3 md:gap-[2.4cqw] text-ink font-bold hover:text-aqua-deep transition-colors text-base md:text-[2.4cqw] tracking-[0.2em] leading-none" do
-      span More View
-      i.fa-solid.fa-angles-right aria-hidden="true"
+  .hidden.justify-end.relative class="md:flex md:-mb-[1.2cqw] md:pr-[2.5cqw]"
+    = more_view
 
   - if songs.any?
-    .flex.flex-col class="gap-8 md:grid md:grid-cols-3 md:gap-[3.6cqw] md:-mt-[1.6cqw]"
+    .flex.flex-col class="mt-8 gap-8 md:mt-0 md:grid md:grid-cols-3 md:gap-[3.6cqw] md:-mt-[1.6cqw]"
       - songs.each_with_index do |song, index|
         div class="w-[55%] #{index.even? ? 'self-start ml-[4%]' : 'self-end mr-[4%]'} md:w-auto md:self-auto md:mx-0 #{step_classes[index]}"
           = render "shared/song_card", song: song
   - else
     p.py-24.text-center.text-mute.font-ja 楽曲は準備中です。
+
+  .flex.justify-end class="mt-8 md:hidden"
+    = more_view

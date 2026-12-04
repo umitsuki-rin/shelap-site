@@ -1,8 +1,8 @@
 / PC（md 以上）：寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する（NEWS と同じ左見出し・右本文の配置）
-/ スマホ：見出し → 本文 の順に縦に並べる
+/ スマホ：見出し（中央寄せ）→ 本文 の順に縦に並べる
 / 本文は CMS でマークダウン入力したもの。公開中で本文があるときだけ表示する
 section#price class="md:flex scroll-mt-20 md:scroll-mt-[6cqw] pt-16 px-4 md:pt-[6.8cqw] md:pl-[7.6cqw] md:pr-[3.8cqw]"
   .shrink-0.font-en class="md:w-[22.9cqw] md:pt-[2cqw]"
-    h2.font-extrabold.text-ink.leading-none class="text-4xl md:text-[3.9cqw] tracking-[0.2em] md:pl-[0.4cqw]" PRICE
+    h2.font-extrabold.text-ink.leading-none class="text-4xl text-center pl-[0.2em] md:text-left md:text-[3.9cqw] tracking-[0.2em] md:pl-[0.4cqw]" PRICE
   .flex-1.min-w-0.markdown.markdown-public class="mt-8 text-base md:mt-0 md:pt-[2cqw] md:text-[1.25cqw]"
     = markdown_to_html(price_list.body)
