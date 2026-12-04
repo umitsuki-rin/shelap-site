@@ -1,30 +1,32 @@
-/ お問い合わせフォーム。寸法は 1920px 幅のデザインを基準に cqw で指定する
-- label_class = "whitespace-nowrap text-center text-[#717171] tracking-[0.1em] text-[1.25cqw]"
-- line_class = "w-full bg-transparent border-0 border-b-2 border-ink px-[0.3cqw] py-[0.4cqw] text-[1.25cqw] focus:outline-none focus:border-aqua-deep"
+/ お問い合わせフォーム。
+/ PC（md 以上）：寸法は 1920px 幅のデザインを基準に cqw で指定し、ラベルは左・入力欄は右に並べる
+/ スマホ：ラベルを入力欄の上に置いて横幅いっぱいに使う（文字は 16px 以上にして、iOS の入力時の自動ズームを防ぐ）
+- label_class = "whitespace-nowrap text-left md:text-center text-[#717171] tracking-[0.1em] text-sm md:text-[1.25cqw]"
+- line_class = "w-full bg-transparent border-0 border-b-2 border-ink px-1 py-1.5 md:px-[0.3cqw] md:py-[0.4cqw] text-base md:text-[1.25cqw] focus:outline-none focus:border-aqua-deep"
 
 = turbo_frame_tag "contact_form" do
   = form_with model: contact, url: contacts_path do |f|
-    div class="ml-[4.3cqw] w-[47.4cqw]"
+    div class="w-full md:ml-[4.3cqw] md:w-[47.4cqw]"
       - if contact.errors.any?
-        .bg-red-50.border.border-red-200.rounded-lg.text-red-700 class="mb-[2cqw] p-[1cqw] text-[1cqw]"
-          ul.list-disc.space-y-1 class="pl-[1.2cqw]"
+        .bg-red-50.border.border-red-200.rounded-lg.text-red-700 class="mb-6 p-4 text-sm md:mb-[2cqw] md:p-[1cqw] md:text-[1cqw]"
+          ul.list-disc.space-y-1 class="pl-5 md:pl-[1.2cqw]"
             - contact.errors.full_messages.each do |message|
               li = message
 
-      .grid.items-end class="grid-cols-[11.5cqw_1fr] gap-x-[2.9cqw] gap-y-[4.2cqw]"
-        = f.label :name, "お名前", class: "#{label_class} pb-[0.8cqw]"
-        = f.text_field :name, required: true, autocomplete: "name", class: line_class
-        = f.label :email, "メールアドレス", class: "#{label_class} pb-[0.8cqw]"
-        = f.email_field :email, required: true, autocomplete: "email", class: line_class
-        = f.label :body, "お問い合わせ内容", class: "#{label_class} self-start pt-[0.4cqw]"
-        = f.text_area :body, required: true, class: "w-full h-[17cqw] bg-transparent border-2 border-ink px-[0.6cqw] py-[0.4cqw] text-[1.1cqw] focus:outline-none focus:border-aqua-deep resize-none self-start -mt-[1.8cqw]"
+      .grid.items-end class="grid-cols-1 gap-y-2 md:grid-cols-[11.5cqw_1fr] md:gap-x-[2.9cqw] md:gap-y-[4.2cqw]"
+        = f.label :name, "お名前", class: "#{label_class} md:pb-[0.8cqw]"
+        = f.text_field :name, required: true, autocomplete: "name", class: "#{line_class} mb-6 md:mb-0"
+        = f.label :email, "メールアドレス", class: "#{label_class} md:pb-[0.8cqw]"
+        = f.email_field :email, required: true, autocomplete: "email", class: "#{line_class} mb-6 md:mb-0"
+        = f.label :body, "お問い合わせ内容", class: "#{label_class} self-start md:pt-[0.4cqw]"
+        = f.text_area :body, required: true, class: "w-full h-48 md:h-[17cqw] bg-transparent border-2 border-ink px-2 py-1.5 md:px-[0.6cqw] md:py-[0.4cqw] text-base md:text-[1.1cqw] focus:outline-none focus:border-aqua-deep resize-none self-start md:-mt-[1.8cqw]"
 
-      .text-center class="mt-[2.5cqw]"
-        = f.button type: "submit", class: "inline-flex items-center justify-center bg-[#e9f9fb] border-2 border-ink rounded-full text-ink hover:bg-white transition-colors cursor-pointer disabled:opacity-60 w-[21.4cqw] h-[6.4cqw] gap-[2.3cqw] text-[1.9cqw] tracking-[0.1em]", data: { turbo_submits_with: "送信中…" } do
+      .text-center class="mt-8 md:mt-[2.5cqw]"
+        = f.button type: "submit", class: "inline-flex items-center justify-center bg-[#e9f9fb] border-2 border-ink rounded-full text-ink hover:bg-white transition-colors cursor-pointer disabled:opacity-60 w-56 h-14 gap-4 text-lg md:w-[21.4cqw] md:h-[6.4cqw] md:gap-[2.3cqw] md:text-[1.9cqw] tracking-[0.1em]", data: { turbo_submits_with: "送信中…" } do
           | 送信
-          i.fa-solid.fa-paper-plane.text-aqua-deep class="text-[3cqw]" aria-hidden="true"
+          i.fa-solid.fa-paper-plane.text-aqua-deep class="text-2xl md:text-[3cqw]" aria-hidden="true"
 
-    p.text-center.font-bold class="text-[#333] mt-[1.6cqw] text-[1.25cqw] tracking-[0.06em]"
+    p.text-center.font-bold class="text-[#333] mt-6 text-sm leading-relaxed md:mt-[1.6cqw] md:text-[1.25cqw] md:leading-normal tracking-[0.06em]"
       | 個人情報の取扱いについては、
       = link_to "プライバシーポリシー", privacy_path, class: "text-link underline hover:opacity-70", data: { turbo_frame: "_top" }
       | をご確認ください。

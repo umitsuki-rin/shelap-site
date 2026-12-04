@@ -1,6 +1,7 @@
-/ 寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する
-section#contact class="scroll-mt-20 md:scroll-mt-[6cqw] pt-[11.3cqw]"
-  .bg-foam class="ml-[20.6cqw] w-[61.7cqw] pt-[3.9cqw] pb-[2.8cqw]"
-    h2.font-en.font-extrabold.text-center.text-ink.leading-none class="text-[3.9cqw] tracking-[0.12em]" CONTACT
-    div class="mt-[4.6cqw]"
+/ PC（md 以上）：寸法は 1920px 幅のデザインを基準に、1200px 幅の枠（@container）に対する cqw で指定する
+/ スマホ：画面の左右に少しだけ余白を残して、ボックスを横いっぱいに広げる
+section#contact class="scroll-mt-20 md:scroll-mt-[6cqw] pt-16 md:pt-[11.3cqw]"
+  .bg-foam class="mx-4 px-5 pt-10 pb-8 md:mx-0 md:px-0 md:ml-[20.6cqw] md:w-[61.7cqw] md:pt-[3.9cqw] md:pb-[2.8cqw]"
+    h2.font-en.font-extrabold.text-center.text-ink.leading-none class="text-3xl md:text-[3.9cqw] tracking-[0.12em]" CONTACT
+    div class="mt-8 md:mt-[4.6cqw]"
       = render "contacts/form", contact: contact
